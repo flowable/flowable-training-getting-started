@@ -1,0 +1,42 @@
+# Starts the credit card process of GSD2a (example-apps/GSD2a.zip, process key verifyCreditCardProcess2a).
+# Deploy the app first.
+
+### OSS API
+POST localhost:8090/process-api/runtime/process-instances
+Authorization: Basic YWRtaW46dGVzdA==
+Content-Type: application/json
+
+{
+  "processDefinitionKey": "verifyCreditCardProcess2a",
+  "variables": [
+    {
+      "name": "creditCard",
+      "value": "4111111111111111",
+      "type": "string"
+    }
+  ]
+}
+
+### Platform API
+# First we have to get the process definition id
+GET localhost:8090/process-api/repository/process-definitions?latest=true&key=verifyCreditCardProcess2a
+Authorization: Basic YWRtaW46dGVzdA==
+Content-Type: application/json
+
+
+### Platform API (2)
+# Use the id ("PRC-verifyCreditCardProcess2a:...") from the previous response
+POST localhost:8090/platform-api/process-instances
+Authorization: Basic YWRtaW46dGVzdA==
+Content-Type: application/json
+
+{
+  "processDefinitionId": "<id from the previous response>",
+  "values": {
+    "creditCard": "4111111111111111"
+  }
+}
+
+### Search the new process instance
+GET localhost:8090/process-api/runtime/process-instances?processDefinitionKey=verifyCreditCardProcess2a&includeProcessVariables=true
+Authorization: Basic YWRtaW46dGVzdA==
