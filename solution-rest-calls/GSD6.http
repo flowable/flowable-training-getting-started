@@ -1,0 +1,26 @@
+# Starts the flight booking process of GSD6 (example-apps/GSD6.zip, process key flightBookingProcess).
+# Deploy the app first, then find the "Review Flight Booking" task in Flowable Work.
+
+### Book a flight
+POST localhost:8090/airline-api/book-flight
+Authorization: Basic YWRtaW46dGVzdA==
+Content-Type: application/json
+
+{
+  "flightNumber": "LX1234",
+  "departureInfos": {
+    "airportCode": "ZRH",
+    "bookedClass": "Business",
+    "departureTime": "2027-03-01T08:30:00Z"
+  },
+  "returnInfo": {
+    "airportCode": "MAD",
+    "bookedClass": "Economy",
+    "departureTime": "2027-03-08T17:45:00Z"
+  },
+  "passengerInformation": {
+    "firstName": "Ada",
+    "lastName": "Lovelace",
+    "emailAddress": "ada.lovelace@example.com"
+  }
+}
