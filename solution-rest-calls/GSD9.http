@@ -1,0 +1,10 @@
+# Generates the CSV report of a flight booking (GSD6) and stores it as a content item of the process.
+# Book a flight with GSD6.http first and use the returned processInstanceId.
+
+### Generate the report
+POST localhost:8090/airline-api/bookings/<processInstanceId>/report
+Authorization: Basic YWRtaW46dGVzdA==
+
+### Download it (use the contentItemId from the previous response)
+GET localhost:8090/content-api/content-service/content-items/<contentItemId>/data
+Authorization: Basic YWRtaW46dGVzdA==
