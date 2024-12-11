@@ -9,23 +9,81 @@
         <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
       </extensionElements>
     </startEvent>
+    <userTask id="enterCreditCard" name="Enter Credit Card" flowable:assignee="${initiator}" flowable:formKey="enterCreditCard" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
     <serviceTask id="validateCard" name="Validate Credit Card" flowable:expression="${flowableCreditCardService.isCardValid(creditCard)}" flowable:resultVariableName="cardValid">
       <extensionElements>
         <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
         <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
       </extensionElements>
     </serviceTask>
-    <endEvent id="end">
+    <exclusiveGateway id="cardValidGateway" name="Card valid?">
+      <extensionElements>
+        <design:stencilid><![CDATA[ExclusiveGateway]]></design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <userTask id="confirmPayment" name="Confirm Payment" flowable:assignee="${initiator}" flowable:formKey="confirmPayment" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="cardRejected" name="Card Rejected" flowable:assignee="${initiator}" flowable:formKey="cardRejected" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <endEvent id="endPaid">
       <extensionElements>
         <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
       </extensionElements>
     </endEvent>
-    <sequenceFlow id="f1" sourceRef="start" targetRef="validateCard">
+    <endEvent id="endRejected">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="enterCreditCard">
       <extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
       </extensionElements>
     </sequenceFlow>
-    <sequenceFlow id="f2" sourceRef="validateCard" targetRef="end">
+    <sequenceFlow id="f2" sourceRef="enterCreditCard" targetRef="validateCard">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="validateCard" targetRef="cardValidGateway">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="f4" name="Valid" sourceRef="cardValidGateway" targetRef="confirmPayment">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${cardValid}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" name="Invalid" sourceRef="cardValidGateway" targetRef="cardRejected">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!cardValid}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="confirmPayment" targetRef="endPaid">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="cardRejected" targetRef="endRejected">
       <extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
       </extensionElements>
@@ -34,10 +92,20 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_creditCardProcess">
     <bpmndi:BPMNPlane bpmnElement="creditCardProcess" id="BPMNPlane_creditCardProcess">
       <bpmndi:BPMNShape bpmnElement="start" id="BPMNShape_start"><omgdc:Bounds height="30.0" width="30.0" x="100.0" y="185.0"></omgdc:Bounds></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape bpmnElement="validateCard" id="BPMNShape_validateCard"><omgdc:Bounds height="80.0" width="100.0" x="200.0" y="160.0"></omgdc:Bounds></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape bpmnElement="end" id="BPMNShape_end"><omgdc:Bounds height="28.0" width="28.0" x="360.0" y="186.0"></omgdc:Bounds></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge bpmnElement="f1" id="BPMNEdge_f1"><omgdi:waypoint x="130" y="200.0"></omgdi:waypoint><omgdi:waypoint x="200" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge bpmnElement="f2" id="BPMNEdge_f2"><omgdi:waypoint x="300" y="200.0"></omgdi:waypoint><omgdi:waypoint x="360" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape bpmnElement="enterCreditCard" id="BPMNShape_enterCreditCard"><omgdc:Bounds height="80.0" width="100.0" x="180.0" y="160.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="validateCard" id="BPMNShape_validateCard"><omgdc:Bounds height="80.0" width="100.0" x="340.0" y="160.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="cardValidGateway" id="BPMNShape_cardValidGateway"><omgdc:Bounds height="40.0" width="40.0" x="500.0" y="180.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="confirmPayment" id="BPMNShape_confirmPayment"><omgdc:Bounds height="80.0" width="100.0" x="600.0" y="160.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="cardRejected" id="BPMNShape_cardRejected"><omgdc:Bounds height="80.0" width="100.0" x="600.0" y="300.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="endPaid" id="BPMNShape_endPaid"><omgdc:Bounds height="28.0" width="28.0" x="760.0" y="186.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="endRejected" id="BPMNShape_endRejected"><omgdc:Bounds height="28.0" width="28.0" x="760.0" y="326.0"></omgdc:Bounds></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="f1" id="BPMNEdge_f1"><omgdi:waypoint x="130" y="200.0"></omgdi:waypoint><omgdi:waypoint x="180" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f2" id="BPMNEdge_f2"><omgdi:waypoint x="280" y="200.0"></omgdi:waypoint><omgdi:waypoint x="340" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f3" id="BPMNEdge_f3"><omgdi:waypoint x="440" y="200.0"></omgdi:waypoint><omgdi:waypoint x="500" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f4" id="BPMNEdge_f4"><omgdi:waypoint x="540" y="200.0"></omgdi:waypoint><omgdi:waypoint x="600" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f5" id="BPMNEdge_f5"><omgdi:waypoint x="520.0" y="220"></omgdi:waypoint><omgdi:waypoint x="520.0" y="340.0"></omgdi:waypoint><omgdi:waypoint x="600" y="340.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f6" id="BPMNEdge_f6"><omgdi:waypoint x="700" y="200.0"></omgdi:waypoint><omgdi:waypoint x="760" y="200.0"></omgdi:waypoint></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="f7" id="BPMNEdge_f7"><omgdi:waypoint x="700" y="340.0"></omgdi:waypoint><omgdi:waypoint x="760" y="340.0"></omgdi:waypoint></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>
