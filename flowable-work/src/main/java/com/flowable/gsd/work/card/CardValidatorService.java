@@ -1,8 +1,8 @@
 package com.flowable.gsd.work.card;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.validator.routines.CreditCardValidator;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 @Service("cardValidatorService")
 public class CardValidatorService {
