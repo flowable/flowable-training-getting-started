@@ -40,6 +40,7 @@ When running, check these endpoints:
 - [http://localhost:8091](http://localhost:8091) – Flowable Design
 - [http://localhost:8092](http://localhost:8092) – Flowable Control (optional)
 - [http://localhost:8093](http://localhost:8093) – Flyable Booking Portal (optional)
+- [http://localhost:8094](http://localhost:8094) – FlowCRM REST API with Swagger UI (optional, see [FlowCRM](#flowcrm-rest-api))
 
 > **Quick Tip:** If Flowable Work and Design are running, you’re set. Just log in with admin/test and you're good to go.
 
@@ -115,6 +116,22 @@ Setup is covered in two separate guides:
    Initialise a component library, scaffold the Credit Card component, run the live-reload dev server, and publish.
 
 
+## FlowCRM REST API
+`flowcrm` is a small Spring Boot app without authentication that plays the Flyable CRM: customers, airports, tickets,
+payment, flights and boarding passes. Use it as an external system to call from your Flowable models.
+
+Start it from your IDE (`FlowCrmApplication`) or from the project root:
+```sh
+./mvnw -pl flowcrm spring-boot:run
+```
+Then open [http://localhost:8094](http://localhost:8094) for the Swagger UI. The OpenAPI specification is at
+[http://localhost:8094/v3/api-docs](http://localhost:8094/v3/api-docs).
+
+- The data lives in an in-memory H2 database and is reset on every start (or with `POST /api/admin/reset-data`).
+- Test cards: `4111 1111 1111 1111` succeeds; `5105105105105100` and `4012888888881881` are rejected as fraud.
+- `GET /api/customers/is-blacklisted` is deliberately slow (4 seconds), to practice asynchronous service tasks.
+  Change it with `flowcrm.customer-validation-latency-ms` in `flowcrm/src/main/resources/application.properties`.
+
 ## Common Issues
 
 ### Command Line is Too Long (Windows)
@@ -123,3 +140,18 @@ If you see the error “Command line is too long” in IntelliJ IDEA on Windows,
 ### npm install Problems
 Running `mvn install` may trigger the Flyable Booking Portal to install frontend dependencies. In most cases, this isn’t necessary since the project auto-builds on import. Check the optional details if you need to run it manually.
 
+---
+
+# For Maintainers
+
+## Rebasing the Solution Branches
+Each `gsd-N` branch holds the solution of one exercise and builds on the previous one. After changing `main`, rebase the
+whole chain (gsd-1 onto main, gsd-2 onto gsd-1, …) and force-push it. `rebase.sh` orders the branches by how they
+stack on `main`, so suffixed branches such as `gsd-1a` stay in place:
+```sh
+./rebase.sh              # macOS / Linux
+.\rebase.ps1             # Windows
+```
+If a rebase stops on a conflict, resolve it, run `git rebase --continue`, and resume with
+`./rebase.sh --start-from gsd-N` (or `.\rebase.ps1 -StartFrom gsd-N`). `./rebase.sh --no-push` rebases the local
+branches only, so you can check the result before pushing anything.
