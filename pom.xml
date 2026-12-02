@@ -21,6 +21,7 @@
         <module>flowable-design</module>
         <module>flowable-control</module>
         <module>flyable-booking-portal</module>
+        <module>flowcrm</module>
     </modules>
 
     <properties>

@@ -1,0 +1,65 @@
+[
+  {
+    "type": "large_airport",
+    "name": "Fuerteventura Airport",
+    "latitude": 28.4527,
+    "longitude": -13.8638,
+    "country": "ES",
+    "city": "El Matorral",
+    "code": "FUE"
+  },
+  {
+    "type": "large_airport",
+    "name": "Josep Tarradellas Barcelona-El Prat Airport",
+    "latitude": 41.2971,
+    "longitude": 2.07846,
+    "country": "ES",
+    "city": "Barcelona",
+    "code": "BCN"
+  },
+  {
+    "type": "large_airport",
+    "name": "Adolfo Suárez Madrid–Barajas Airport",
+    "latitude": 40.471926,
+    "longitude": -3.56264,
+    "country": "ES",
+    "city": "Madrid",
+    "code": "MAD"
+  },
+  {
+    "type": "large_airport",
+    "name": "Palma de Mallorca Airport",
+    "latitude": 39.551701,
+    "longitude": 2.73881,
+    "country": "ES",
+    "city": "Palma de Mallorca",
+    "code": "PMI"
+  },
+  {
+    "type": "large_airport",
+    "name": "EuroAirport Basel-Mulhouse-Freiburg",
+    "latitude": 47.60068,
+    "longitude": 7.521117,
+    "country": "FR",
+    "city": "Saint-Louis",
+    "code": "BSL"
+  },
+  {
+    "type": "large_airport",
+    "name": "Geneva Cointrin International Airport",
+    "latitude": 46.238098,
+    "longitude": 6.10895,
+    "country": "CH",
+    "city": "Geneva",
+    "code": "GVA"
+  },
+  {
+    "type": "large_airport",
+    "name": "Zürich Airport",
+    "latitude": 47.458056,
+    "longitude": 8.548056,
+    "country": "CH",
+    "city": "Zurich",
+    "code": "ZRH"
+  }
+]

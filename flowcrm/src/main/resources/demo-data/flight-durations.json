@@ -1,0 +1,107 @@
+[
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "MAD",
+    "durationMinutes": 145
+  },
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "BSL",
+    "durationMinutes": 36
+  },
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "BCN",
+    "durationMinutes": 110
+  },
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "GVA",
+    "durationMinutes": 60
+  },
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "PMI",
+    "durationMinutes": 115
+  },
+  {
+    "departureAirport": "ZRH",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 255
+  },
+  {
+    "departureAirport": "MAD",
+    "arrivalAirport": "BSL",
+    "durationMinutes": 130
+  },
+  {
+    "departureAirport": "MAD",
+    "arrivalAirport": "BCN",
+    "durationMinutes": 75
+  },
+  {
+    "departureAirport": "MAD",
+    "arrivalAirport": "GVA",
+    "durationMinutes": 150
+  },
+  {
+    "departureAirport": "MAD",
+    "arrivalAirport": "PMI",
+    "durationMinutes": 90
+  },
+  {
+    "departureAirport": "MAD",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 175
+  },
+  {
+    "departureAirport": "BSL",
+    "arrivalAirport": "BCN",
+    "durationMinutes": 115
+  },
+  {
+    "departureAirport": "BSL",
+    "arrivalAirport": "GVA",
+    "durationMinutes": 60
+  },
+  {
+    "departureAirport": "BSL",
+    "arrivalAirport": "PMI",
+    "durationMinutes": 105
+  },
+  {
+    "departureAirport": "BSL",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 225
+  },
+  {
+    "departureAirport": "BCN",
+    "arrivalAirport": "GVA",
+    "durationMinutes": 110
+  },
+  {
+    "departureAirport": "BCN",
+    "arrivalAirport": "PMI",
+    "durationMinutes": 60
+  },
+  {
+    "departureAirport": "BCN",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 195
+  },
+  {
+    "departureAirport": "GVA",
+    "arrivalAirport": "PMI",
+    "durationMinutes": 90
+  },
+  {
+    "departureAirport": "GVA",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 180
+  },
+  {
+    "departureAirport": "PMI",
+    "arrivalAirport": "FUE",
+    "durationMinutes": 135
+  }
+]

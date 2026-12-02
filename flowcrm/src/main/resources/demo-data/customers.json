@@ -1,0 +1,212 @@
+[
+  {
+    "firstName": "Léa",
+    "lastName": "Dubois",
+    "email": "lea.dubois@example.ch",
+    "phone": "+41 79 123 45 67",
+    "dateOfBirth": "1990-05-15",
+    "avatar": "https://picsum.photos/seed/lea_dubois/200",
+    "trustScore": 75,
+    "blacklisted": false
+  },
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.ch",
+    "phone": "+41 79 123 45 67",
+    "dateOfBirth": "1993-03-15",
+    "avatar": "https://picsum.photos/seed/john_doe/200",
+    "trustScore": 2,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Javier",
+    "lastName": "García",
+    "email": "javier.garcia@example.es",
+    "phone": "+34 600 11 22 33",
+    "dateOfBirth": "1985-11-20",
+    "avatar": "https://picsum.photos/seed/javier_garcia/200",
+    "trustScore": 60,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Luca",
+    "lastName": "Rossi",
+    "email": "luca.rossi@example.ch",
+    "phone": "+41 78 987 65 43",
+    "dateOfBirth": "1992-03-10",
+    "avatar": "https://picsum.photos/seed/luca_rossi/200",
+    "trustScore": 88,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Sofía",
+    "lastName": "Martínez",
+    "email": "sofia.martinez@example.es",
+    "phone": "+34 611 22 33 44",
+    "dateOfBirth": "1988-07-25",
+    "avatar": "https://picsum.photos/seed/sofia_martinez/200",
+    "trustScore": 45,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Noah",
+    "lastName": "Müller",
+    "email": "noah.muller@example.ch",
+    "phone": "+41 76 555 44 33",
+    "dateOfBirth": "1995-01-30",
+    "avatar": "https://picsum.photos/seed/noah_muller/200",
+    "trustScore": 95,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Carmen",
+    "lastName": "López",
+    "email": "carmen.lopez@example.es",
+    "phone": "+34 622 33 44 55",
+    "dateOfBirth": "1982-09-12",
+    "avatar": "https://picsum.photos/seed/carmen_lopez/200",
+    "trustScore": -1,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Matteo",
+    "lastName": "Bianchi",
+    "email": "matteo.bianchi@example.ch",
+    "phone": "+41 77 111 22 33",
+    "dateOfBirth": "1998-12-01",
+    "avatar": "https://picsum.photos/seed/matteo_bianchi/200",
+    "trustScore": 82,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Hugo",
+    "lastName": "Sánchez",
+    "email": "hugo.sanchez@example.es",
+    "phone": "+34 633 44 55 66",
+    "dateOfBirth": "1979-04-05",
+    "avatar": "https://picsum.photos/seed/hugo_sanchez/200",
+    "trustScore": 55,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Emma",
+    "lastName": "Favre",
+    "email": "emma.favre@example.ch",
+    "phone": "+41 79 222 33 44",
+    "dateOfBirth": "1991-06-18",
+    "avatar": "https://picsum.photos/seed/emma_favre/200",
+    "trustScore": 90,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Paula",
+    "lastName": "Gómez",
+    "email": "paula.gomez@example.es",
+    "phone": "+34 644 55 66 77",
+    "dateOfBirth": "1993-08-22",
+    "avatar": "https://picsum.photos/seed/paula_gomez/200",
+    "trustScore": 70,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Leon",
+    "lastName": "Weber",
+    "email": "leon.weber@example.ch",
+    "phone": "+41 78 333 44 55",
+    "dateOfBirth": "1986-02-14",
+    "avatar": "https://picsum.photos/seed/leon_weber/200",
+    "trustScore": 65,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Daniel",
+    "lastName": "Fernández",
+    "email": "daniel.fernandez@example.es",
+    "phone": "+34 655 66 77 88",
+    "dateOfBirth": "1996-10-03",
+    "avatar": "https://picsum.photos/seed/daniel_fernandez/200",
+    "trustScore": 80,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Giulia",
+    "lastName": "Conti",
+    "email": "giulia.conti@example.ch",
+    "phone": "+41 77 444 55 66",
+    "dateOfBirth": "1994-07-07",
+    "avatar": "https://picsum.photos/seed/giulia_conti/200",
+    "trustScore": 78,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Martina",
+    "lastName": "Ruiz",
+    "email": "martina.ruiz@example.es",
+    "phone": "+34 666 77 88 99",
+    "dateOfBirth": "1989-12-29",
+    "avatar": "https://picsum.photos/seed/martina_ruiz/200",
+    "trustScore": 50,
+    "blacklisted": false
+  },
+  {
+    "firstName": "David",
+    "lastName": "Meier",
+    "email": "david.meier@example.ch",
+    "phone": "+41 76 777 88 99",
+    "dateOfBirth": "1983-03-25",
+    "avatar": "https://picsum.photos/seed/david_meier/200",
+    "trustScore": 92,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Alejandro",
+    "lastName": "Jiménez",
+    "email": "alejandro.jimenez@example.es",
+    "phone": "+34 677 88 99 00",
+    "dateOfBirth": "1997-05-11",
+    "avatar": "https://picsum.photos/seed/alejandro_jimenez/200",
+    "trustScore": -1,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Chloé",
+    "lastName": "Girard",
+    "email": "chloe.girard@example.ch",
+    "phone": "+41 79 888 99 00",
+    "dateOfBirth": "1999-01-08",
+    "avatar": "https://picsum.photos/seed/chloe_girard/200",
+    "trustScore": 85,
+    "blacklisted": false
+  },
+  {
+    "firstName": "Leonardo",
+    "lastName": "DiCaprio",
+    "email": "leo@example.es",
+    "phone": "+34 688 99 00 11",
+    "dateOfBirth": "1974-11-11",
+    "avatar": "https://picsum.photos/seed/leo/200",
+    "trustScore": 50,
+    "blacklisted": true
+  },
+  {
+    "firstName": "Tony",
+    "lastName": "Terrorist",
+    "email": "tony.terrorist@example.ch",
+    "phone": "+41 78 123 98 76",
+    "dateOfBirth": "1987-08-02",
+    "avatar": "https://picsum.photos/seed/tony_terrorist/200",
+    "trustScore": 0,
+    "blacklisted": true
+  },
+  {
+    "firstName": "Roberto",
+    "lastName": "Robber",
+    "email": "roberto.robber@example.es",
+    "phone": "+34 699 00 11 22",
+    "dateOfBirth": "1994-04-30",
+    "avatar": "https://picsum.photos/seed/roberto_robber/200",
+    "trustScore": 0,
+    "blacklisted": true
+  }
+]
