@@ -1,0 +1,11 @@
+# Keep binaries byte-for-byte; never convert line endings or encodings
+*.jar binary
+*.zip binary
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Shell scripts need LF to run on macOS/Linux
+mvnw text eol=lf
+*.sh text eol=lf
