@@ -58,6 +58,36 @@ When running, check these endpoints:
 
 ---
 
+## Exercises and Solutions
+You start every exercise on `main` or on the solution branch of the previous exercise. `main` contains everything the
+exercises need (the `CardValidatorService` for GSD1a, Apache Commons CSV, the test setup in `flowable-work/src/test`,
+the sample data in `exercise-data/`), but no solutions.
+
+Each solution is on its own branch, and every branch builds on the one before it:
+
+| Exercise | Topic | Solution branch | What the solution adds |
+|---|---|---|---|
+| GSD0 | Order Summary Script Task | `gsd-0` | `example-apps/GSD0.zip` |
+| GSD1 | Airport Service | `gsd-1` | `airport/*`, `rest/airport/AirportResource` |
+| GSD1a | Credit Card Verification | `gsd-1a` | `card/FlowableCreditCardService`, `example-apps/GSD1a.zip` |
+| GSD2a | Credit Card Verification (Service Registry) | `gsd-2a` | `validateCreditCard`, `example-apps/GSD2a.zip` |
+| GSD4 | Greeting Service (Service Registry Script) | `gsd-4` | `example-apps/GSD4.zip` |
+| GSD5 | REST API | `gsd-5` | `solution-rest-calls/GSD5.http` |
+| GSD6 | Flight Booking Service | `gsd-6` | `rest/booking/*`, `service/booking/*`, `example-apps/GSD6.zip` |
+| GSD7 | Passenger Check-In Process | `gsd-7` | `service/passenger/PassengerCheckInService`, `example-apps/GSD7.zip` |
+| GSD8 | Flight Task Manager | `gsd-8` | `rest/tasks/*`, `service/tasks/FlightTaskManager` |
+| GSD9 | CSV Generation Service | `gsd-9` | `service/report/*`, `rest/report/*`, `solution-rest-calls/GSD9.http` |
+| GSD10 | Testing Setup | `gsd-10` | `CreditCardTest`, `test-processes/credit-card.bpmn20.xml` |
+| GSD11 | Test the process | `gsd-11` | the full credit card process and its tests |
+
+To see exactly what one solution changes, compare it with the previous branch, for example `git diff gsd-1a gsd-2a`.
+
+The `example-apps/GSD*.zip` files are Flowable Design exports. To try a solution, import its zip in Flowable Design
+and publish the app. Their model keys are unique, so you can import all of them
+into the same workspace.
+
+---
+
 # Optional Additional Information
 
 _(You can skip this section if you’re in a hurry.)_
