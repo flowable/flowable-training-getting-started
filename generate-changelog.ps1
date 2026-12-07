@@ -2,8 +2,8 @@
 $originalBranch = git rev-parse --abbrev-ref HEAD
 Write-Output "Starting from branch: $originalBranch"
 
-# List all branches following the "gsd-*" pattern and sort them numerically
-$branches = @(git branch --list "gsd-*" --format="%(refname:short)" | Where-Object { $_ -ne "" } | Sort-Object { [int]($_ -replace 'gsd-', '') })
+# List all branches following the "gsd-*" pattern in natural order (gsd-1, gsd-1a, gsd-2, ...)
+$branches = @(git branch --list "gsd-*" --format="%(refname:short)" | Where-Object { $_ -ne "" } | Sort-Object { [int]([regex]::Match($_, '\d+').Value) }, { $_ })
 
 # Check if any branches are found
 if ($branches.Count -eq 0) {

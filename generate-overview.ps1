@@ -15,7 +15,7 @@ git fetch --prune origin | Out-Null
 $allBranches = @(git branch -r --list "origin/gsd-*" --format="%(refname:short)" |
         ForEach-Object { $_ -replace "^origin/", "" } |
         Where-Object { $_ -ne "" } |
-        Sort-Object { [int]($_ -replace "gsd-", "") })
+        Sort-Object { [int]([regex]::Match($_, '\d+').Value) }, { $_ })
 
 if ($allBranches.Count -eq 0)
 {

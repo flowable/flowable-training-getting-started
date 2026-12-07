@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 #
 # Rebases the chain of gsd-* branches onto each other, starting from the base
-# branch (main): gsd-1 onto main, gsd-2 onto gsd-1, and so on. Every rebased
-# branch is force-pushed (with lease). Shell version of rebase.ps1.
+# branch (main): gsd-1 onto main, gsd-1a onto gsd-1, gsd-2 onto gsd-1a, and so on
+# (natural name order). Every rebased branch is force-pushed (with lease). Shell
+# version of rebase.ps1.
+#
+# Each branch is rebased with --onto from the point where it left its parent before this run, so
+# only the branch's own commits move: a commit you amended or dropped in a parent is
+# not replayed into its children.
 #
 # Usage:
 #   ./rebase.sh [--start-from gsd-N] [--base-branch main] [--no-push]
@@ -22,7 +27,7 @@ while [ $# -gt 0 ]; do
         --start-from) START_FROM="${2:?--start-from needs a branch name}"; shift 2 ;;
         --base-branch) BASE_BRANCH="${2:?--base-branch needs a branch name}"; shift 2 ;;
         --no-push) PUSH=false; shift ;;
-        -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown argument: $1 (see --help)"; exit 1 ;;
     esac
 done
@@ -41,18 +46,14 @@ if $PUSH; then
     echo "Successfully pushed '$BASE_BRANCH' branch."
 fi
 
-# List all branches following the "gsd-*" pattern, in chain order: by the number of
-# commits each is ahead of the base branch, then by natural name order (gsd-2 before
-# gsd-10). Ordering by the chain rather than the name keeps suffixed branches such as
-# gsd-1a where they actually stack.
+# List all branches following the "gsd-*" pattern in natural name order: gsd-1, gsd-1a,
+# gsd-2, gsd-2a, ..., gsd-10. The name, not the history, defines the chain, so a chain
+# that is out of order (or has two branches on the same commit) is repaired, not kept.
 git fetch --prune origin > /dev/null
 ALL_BRANCHES=()
 while IFS= read -r branch; do
     [ -n "$branch" ] && ALL_BRANCHES+=("$branch")
-done < <(git branch -r --list "origin/gsd-*" --format="%(refname:short)" | sed 's#^origin/##' | sort -V |
-    while IFS= read -r b; do
-        printf '%s %s\n' "$(git rev-list --count "origin/$BASE_BRANCH..origin/$b")" "$b"
-    done | sort -s -n -k1,1 | cut -d' ' -f2)
+done < <(git branch -r --list "origin/gsd-*" --format="%(refname:short)" | sed 's#^origin/##' | sort -V)
 
 if [ ${#ALL_BRANCHES[@]} -eq 0 ]; then
     echo "No branches found matching the pattern 'gsd-*'."
@@ -77,6 +78,25 @@ BRANCHES=("${ALL_BRANCHES[@]:$START_INDEX}")
 
 echo "Processing the following branches:"
 printf '  %s\n' "${BRANCHES[@]}"
+
+# Where each branch sat on its parent before this run. Candidates, in order: the parent's
+# remote tip (its state before your local edits), its local tip, and git's reflog-based
+# fork point. Only commits after that point belong to the branch itself.
+fork_point() { # parent child
+    local parent="$1" child="$2" ref candidate
+    ref=$(git rev-parse -q --verify "refs/heads/$child" || git rev-parse -q --verify "refs/remotes/origin/$child")
+    for candidate in "refs/remotes/origin/$parent" "refs/heads/$parent"; do
+        candidate=$(git rev-parse -q --verify "$candidate") || continue
+        if git merge-base --is-ancestor "$candidate" "$ref"; then echo "$candidate"; return; fi
+    done
+    git merge-base --fork-point "$parent" "$ref" 2>/dev/null
+}
+
+OLD_TIPS=()
+for i in "${!ALL_BRANCHES[@]}"; do
+    if [ "$i" -eq 0 ]; then PARENT="$BASE_BRANCH"; else PARENT="${ALL_BRANCHES[$((i - 1))]}"; fi
+    OLD_TIPS+=("$(fork_point "$PARENT" "${ALL_BRANCHES[$i]}")")
+done
 
 # Check for uncommitted changes and stash them if present
 HAS_CHANGES=false
@@ -114,6 +134,7 @@ fail() {
 }
 
 COUNT=${#BRANCHES[@]}
+EMPTY_BRANCHES=()
 for i in "${!BRANCHES[@]}"; do
     CURRENT_BRANCH="${BRANCHES[$i]}"
 
@@ -130,7 +151,17 @@ for i in "${!BRANCHES[@]}"; do
 
     git checkout "$CURRENT_BRANCH" || fail "Failed to checkout branch '$CURRENT_BRANCH'."
 
-    if ! git rebase "$PARENT_BRANCH"; then
+    # Move only the commits since the branch's old fork point; if there is none or the
+    # branch has moved since (e.g. when resuming), fall back to a plain rebase.
+    OLD_PARENT_TIP="${OLD_TIPS[$FULL_INDEX]}"
+    if [ -n "$OLD_PARENT_TIP" ] && git merge-base --is-ancestor "$OLD_PARENT_TIP" HEAD; then
+        REBASE_ARGS=(--onto "$PARENT_BRANCH" "$OLD_PARENT_TIP")
+    else
+        echo "Note: no fork point of '$CURRENT_BRANCH' on '$PARENT_BRANCH' found; doing a plain rebase."
+        REBASE_ARGS=("$PARENT_BRANCH")
+    fi
+
+    if ! git rebase "${REBASE_ARGS[@]}"; then
         # Leave the rebase in progress so the conflicts can be resolved; the
         # stash stays put and is popped by the resumed run.
         echo ""
@@ -151,6 +182,11 @@ for i in "${!BRANCHES[@]}"; do
         exit 1
     fi
     echo "Successfully rebased '$CURRENT_BRANCH' onto '$PARENT_BRANCH'."
+    if [ "$(git rev-list --count "$PARENT_BRANCH..$CURRENT_BRANCH")" -eq 0 ]; then
+        echo "WARNING: '$CURRENT_BRANCH' has no commits of its own on top of '$PARENT_BRANCH'."
+        echo "         Its solution is already in '$PARENT_BRANCH' (or the branch is empty)."
+        EMPTY_BRANCHES+=("$CURRENT_BRANCH")
+    fi
 
     if $PUSH; then
         git push --force-with-lease origin "$CURRENT_BRANCH" \
@@ -161,6 +197,9 @@ done
 
 echo ""
 echo "All branches processed successfully."
+if [ ${#EMPTY_BRANCHES[@]} -gt 0 ]; then
+    echo "Branches without commits of their own (check them): ${EMPTY_BRANCHES[*]}"
+fi
 echo "Switching back to original branch: $ORIGINAL_BRANCH"
 git checkout "$ORIGINAL_BRANCH" || fail "Failed to switch back to original branch '$ORIGINAL_BRANCH'."
 restore_changes

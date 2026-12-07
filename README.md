@@ -145,13 +145,17 @@ Running `mvn install` may trigger the Flyable Booking Portal to install frontend
 # For Maintainers
 
 ## Rebasing the Solution Branches
-Each `gsd-N` branch holds the solution of one exercise and builds on the previous one. After changing `main`, rebase the
-whole chain (gsd-1 onto main, gsd-2 onto gsd-1, …) and force-push it. `rebase.sh` orders the branches by how they
-stack on `main`, so suffixed branches such as `gsd-1a` stay in place:
+Each `gsd-N` branch holds the solution of one exercise and builds on the previous one; `main` holds no solutions.
+After changing `main` or a `gsd-*` branch, rebase the whole chain and force-push it. The chain follows the natural
+order of the branch names (gsd-0, gsd-1, gsd-1a, gsd-2a, gsd-4, gsd-5, …, gsd-10, gsd-11), and every branch is rebased with
+`--onto` from where it left its parent before the run, so a commit you amend or drop in one branch is not replayed into the next:
 ```sh
 ./rebase.sh              # macOS / Linux
 .\rebase.ps1             # Windows
 ```
+The script warns about any branch that has no commits of its own on top of its parent: its solution has leaked
+into an earlier branch.
+
 If a rebase stops on a conflict, resolve it, run `git rebase --continue`, and resume with
-`./rebase.sh --start-from gsd-N` (or `.\rebase.ps1 -StartFrom gsd-N`). `./rebase.sh --no-push` rebases the local
+`./rebase.sh --start-from gsd-N` (or `.\rebase.ps1 -StartFrom gsd-N`). `./rebase.sh --no-push` (`.\rebase.ps1 -NoPush`) rebases the local
 branches only, so you can check the result before pushing anything.

@@ -48,7 +48,7 @@ try {
     $remoteBranches = git ls-remote --heads $RemoteUrl "refs/heads/gsd-*" |
             ForEach-Object { ($_ -split "\s+")[1] -replace "refs/heads/", "" } |
             Where-Object { $_ -ne "" } |
-            Sort-Object { [int]($_ -replace "gsd-", "") }
+            Sort-Object { [int]([regex]::Match($_, '\d+').Value) }, { $_ }
 
     if ($remoteBranches.Count -eq 0) {
         Write-Output "No gsd-* branches found on remote."
