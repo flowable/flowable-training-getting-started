@@ -146,6 +146,10 @@ Setup is covered in two separate guides:
    Initialise a component library, scaffold the Credit Card component, run the live-reload dev server, and publish.
 
 
+## Email (FlowMail)
+Work has a built-in dummy mail server and a **Mail** page: mails sent by your models land there, and Email Inbound
+Channels with a `trainingmail://` URL read from it. See **[Email Channels](./documentation/email-channels.md)**.
+
 ## FlowCRM REST API
 `flowcrm` is a small Spring Boot app without authentication that plays the Flyable CRM: customers, airports, tickets,
 payment, flights and boarding passes. Use it as an external system to call from your Flowable models.
