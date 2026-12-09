@@ -4,6 +4,7 @@ import com.flowable.training.flowcrm.FlowCrmProperties;
 import com.flowable.training.flowcrm.entity.Customer;
 import com.flowable.training.flowcrm.repository.CustomerRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -58,13 +59,22 @@ public class CustomerController {
                 .toList();
     }
 
-    @Operation(operationId = "findByIdCustomer", summary = "Get a customer by id")
+    @Operation(operationId = "findByIdCustomer", summary = "Get a customer by id",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @GetMapping("/{id}")
     public ResponseEntity<?> get(@PathVariable UUID id) {
         return customers.findById(id).<ResponseEntity<?>>map(ResponseEntity::ok).orElseGet(CustomerController::notFound);
     }
 
-    @Operation(operationId = "findByEmailCustomer", summary = "Get a customer by email")
+    @Operation(operationId = "findByEmailCustomer", summary = "Get a customer by email",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "400", description = "Invalid email format", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @GetMapping("/email/{email}")
     public ResponseEntity<?> getByEmail(@PathVariable String email) {
         if (!EmailValidator.getInstance().isValid(email)) {
@@ -73,7 +83,11 @@ public class CustomerController {
         return customers.findByEmailIgnoreCase(email).<ResponseEntity<?>>map(ResponseEntity::ok).orElseGet(CustomerController::notFound);
     }
 
-    @Operation(operationId = "createCustomer", summary = "Create a customer")
+    @Operation(operationId = "createCustomer", summary = "Create a customer",
+            responses = {
+                    @ApiResponse(responseCode = "201", description = "The created customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "500", description = "A customer with this email already exists", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Customer customer) {
         if (customer.getEmail() != null && customers.existsByEmailIgnoreCase(customer.getEmail())) {
@@ -88,7 +102,11 @@ public class CustomerController {
 
     @Operation(operationId = "updateCustomer", summary = "Update a customer; only the fields in the body are changed",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Customer.class))))
+                    content = @Content(schema = @Schema(implementation = Customer.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PutMapping("/{id}")
     @Transactional
     public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Map<String, Object> changes) {
@@ -100,7 +118,11 @@ public class CustomerController {
 
     @Operation(operationId = "patchCustomer", summary = "Partially update a customer",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Customer.class))))
+                    content = @Content(schema = @Schema(implementation = Customer.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PatchMapping("/{id}")
     @Transactional
     public ResponseEntity<?> patch(@PathVariable UUID id, @RequestBody Map<String, Object> changes) {
@@ -109,7 +131,12 @@ public class CustomerController {
 
     @Operation(operationId = "updateCustomerFromBody", summary = "Update a customer whose id is in the request body",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Customer.class))))
+                    content = @Content(schema = @Schema(implementation = Customer.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "400", description = "No id in the request body", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PutMapping
     @Transactional
     public ResponseEntity<?> updateFromBody(@RequestBody Map<String, Object> changes) {
@@ -121,14 +148,23 @@ public class CustomerController {
 
     @Operation(operationId = "patchCustomerFromBody", summary = "Partially update a customer whose id is in the request body",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Customer.class))))
+                    content = @Content(schema = @Schema(implementation = Customer.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated customer", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Customer.class))),
+                    @ApiResponse(responseCode = "400", description = "No id in the request body", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PatchMapping
     @Transactional
     public ResponseEntity<?> patchFromBody(@RequestBody Map<String, Object> changes) {
         return updateFromBody(changes);
     }
 
-    @Operation(operationId = "deleteCustomer", summary = "Delete a customer")
+    @Operation(operationId = "deleteCustomer", summary = "Delete a customer",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "Customer deleted", content = @Content),
+                    @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id) {
         if (!customers.existsById(id)) {
@@ -139,13 +175,20 @@ public class CustomerController {
     }
 
     @Operation(operationId = "checkCustomerIsBlacklistedByEmail",
-            summary = "Check whether a customer is blacklisted (deliberately slow, see flowcrm.customer-validation-latency-ms)")
+            summary = "Check whether a customer is blacklisted (deliberately slow, see flowcrm.customer-validation-latency-ms)",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Whether the customer is blacklisted", content = @Content(mediaType = "application/json", schema = @Schema(implementation = BlacklistResult.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer not found: {\"error\": \"Customer not found\"}", content = @Content)
+            })
     @GetMapping("/is-blacklisted")
-    public ResponseEntity<Map<String, Object>> isBlacklisted(@RequestParam String email) throws InterruptedException {
+    public ResponseEntity<?> isBlacklisted(@RequestParam String email) throws InterruptedException {
         Thread.sleep(properties.customerValidationLatencyMs());
         return customers.findByEmailIgnoreCase(email)
-                .map(c -> ResponseEntity.ok(Map.<String, Object>of("isBlacklisted", c.isBlacklisted())))
+                .<ResponseEntity<?>>map(c -> ResponseEntity.ok(new BlacklistResult(c.isBlacklisted())))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Customer not found")));
+    }
+
+    public record BlacklistResult(@Schema(example = "false") boolean isBlacklisted) {
     }
 
     private static ResponseEntity<?> notFound() {

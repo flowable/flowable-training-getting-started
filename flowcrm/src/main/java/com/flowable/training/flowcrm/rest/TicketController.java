@@ -5,6 +5,7 @@ import com.flowable.training.flowcrm.repository.AirportRepository;
 import com.flowable.training.flowcrm.repository.CustomerRepository;
 import com.flowable.training.flowcrm.repository.TicketRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -73,13 +74,21 @@ public class TicketController {
                 .toList();
     }
 
-    @Operation(operationId = "findByIdTicket", summary = "Get a ticket by id")
+    @Operation(operationId = "findByIdTicket", summary = "Get a ticket by id",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The ticket", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Ticket.class))),
+                    @ApiResponse(responseCode = "404", description = "Ticket not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @GetMapping("/{id}")
     public ResponseEntity<?> get(@PathVariable UUID id) {
         return tickets.findById(id).<ResponseEntity<?>>map(ResponseEntity::ok).orElseGet(TicketController::notFound);
     }
 
-    @Operation(operationId = "createTicket", summary = "Create a ticket")
+    @Operation(operationId = "createTicket", summary = "Create a ticket",
+            responses = {
+                    @ApiResponse(responseCode = "201", description = "The created ticket", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Ticket.class))),
+                    @ApiResponse(responseCode = "404", description = "Customer or airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Ticket ticket) {
         ResponseEntity<?> invalid = validateReferences(ticket);
@@ -92,7 +101,11 @@ public class TicketController {
 
     @Operation(operationId = "updateTicket", summary = "Update a ticket; only the fields in the body are changed",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Ticket.class))))
+                    content = @Content(schema = @Schema(implementation = Ticket.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated ticket", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Ticket.class))),
+                    @ApiResponse(responseCode = "404", description = "Ticket, customer or airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PutMapping("/{id}")
     @Transactional
     public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Map<String, Object> changes) {
@@ -107,7 +120,11 @@ public class TicketController {
         }).orElseGet(TicketController::notFound);
     }
 
-    @Operation(operationId = "deleteTicket", summary = "Delete a ticket")
+    @Operation(operationId = "deleteTicket", summary = "Delete a ticket",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "Ticket deleted", content = @Content),
+                    @ApiResponse(responseCode = "404", description = "Ticket not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id) {
         if (!tickets.existsById(id)) {

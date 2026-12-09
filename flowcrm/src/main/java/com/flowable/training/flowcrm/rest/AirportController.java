@@ -5,6 +5,7 @@ import com.flowable.training.flowcrm.entity.Ticket;
 import com.flowable.training.flowcrm.repository.AirportRepository;
 import com.flowable.training.flowcrm.repository.TicketRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -62,19 +63,31 @@ public class AirportController {
                 .toList();
     }
 
-    @Operation(operationId = "findByIdAirport", summary = "Get an airport by id")
+    @Operation(operationId = "findByIdAirport", summary = "Get an airport by id",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The airport", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Airport.class))),
+                    @ApiResponse(responseCode = "404", description = "Airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @GetMapping("/{id}")
     public ResponseEntity<?> get(@PathVariable UUID id) {
         return airports.findById(id).<ResponseEntity<?>>map(ResponseEntity::ok).orElseGet(AirportController::notFound);
     }
 
-    @Operation(operationId = "findByCodeAirport", summary = "Get an airport by its IATA code")
+    @Operation(operationId = "findByCodeAirport", summary = "Get an airport by its IATA code",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The airport", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Airport.class))),
+                    @ApiResponse(responseCode = "404", description = "Airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @GetMapping("/code/{code}")
     public ResponseEntity<?> getByCode(@PathVariable String code) {
         return airports.findByCodeIgnoreCase(code).<ResponseEntity<?>>map(ResponseEntity::ok).orElseGet(AirportController::notFound);
     }
 
-    @Operation(operationId = "createAirport", summary = "Create an airport")
+    @Operation(operationId = "createAirport", summary = "Create an airport",
+            responses = {
+                    @ApiResponse(responseCode = "201", description = "The created airport", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Airport.class))),
+                    @ApiResponse(responseCode = "409", description = "An airport with this code already exists", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Airport airport) {
         if (airport.getCode() != null && airports.existsByCodeIgnoreCase(airport.getCode())) {
@@ -86,7 +99,11 @@ public class AirportController {
 
     @Operation(operationId = "updateAirport", summary = "Update an airport; only the fields in the body are changed",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    content = @Content(schema = @Schema(implementation = Airport.class))))
+                    content = @Content(schema = @Schema(implementation = Airport.class))),
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "The updated airport", content = @Content(mediaType = "application/json", schema = @Schema(implementation = Airport.class))),
+                    @ApiResponse(responseCode = "404", description = "Airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @PutMapping("/{id}")
     @Transactional
     public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Map<String, Object> changes) {
@@ -97,7 +114,11 @@ public class AirportController {
         }).orElseGet(AirportController::notFound);
     }
 
-    @Operation(operationId = "deleteAirport", summary = "Delete an airport")
+    @Operation(operationId = "deleteAirport", summary = "Delete an airport",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "Airport deleted", content = @Content),
+                    @ApiResponse(responseCode = "404", description = "Airport not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+            })
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id) {
         if (!airports.existsById(id)) {
