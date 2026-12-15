@@ -48,6 +48,27 @@ When running, check these endpoints:
 
 ---
 
+## AI Features (Agents, AI Services)
+Work and Design are set up for Flowable's AI features. During the training you receive a short-lived API key.
+Until then, the applications start with a dummy key: everything works except the AI calls, which fail with 401 Unauthorized.
+
+Set the key as an environment variable before starting Work and Design, in your IDE's run configuration or, for
+Visual Studio Code, in a `.env` file in the project root (it is not committed):
+
+```properties
+# openai (default) or anthropic
+FLOWABLE_AI_TYPE=openai
+OPENAI_API_KEY=<the key you received>
+# or, for Anthropic:
+# FLOWABLE_AI_TYPE=anthropic
+# ANTHROPIC_API_KEY=<the key you received>
+```
+
+Optionally, `OPENAI_MODEL` or `ANTHROPIC_MODEL` choose a different model. Restart Work and Design after setting the key.
+See [Setting Up AI Features](https://documentation.flowable.com/latest/ai/ai-setup) in the Flowable documentation.
+
+---
+
 ## User Credentials
 
 | User                   | Role           | Login  | Password |
