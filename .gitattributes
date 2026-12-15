@@ -9,3 +9,6 @@
 # Shell scripts need LF to run on macOS/Linux
 mvnw text eol=lf
 *.sh text eol=lf
+
+# Windows batch files need CRLF (labels and goto break with LF)
+*.cmd text eol=crlf

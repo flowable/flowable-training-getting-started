@@ -55,11 +55,6 @@
             <artifactId>flowable-vendor-spring-ai-starter-model-openai</artifactId>
             <version>${com.flowable.platform.version}</version>
         </dependency>
-        <dependency>
-            <groupId>com.flowable.platform</groupId>
-            <artifactId>flowable-vendor-spring-ai-starter-model-anthropic</artifactId>
-            <version>${com.flowable.platform.version}</version>
-        </dependency>
 
         <!-- Spring Boot -->
         <!-- =========== -->

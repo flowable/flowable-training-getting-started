@@ -61,10 +61,6 @@
             <groupId>com.flowable.platform</groupId>
             <artifactId>flowable-vendor-spring-ai-starter-model-openai</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.flowable.platform</groupId>
-            <artifactId>flowable-vendor-spring-ai-starter-model-anthropic</artifactId>
-        </dependency>
 
         <!-- Flowable Inspect -->
         <!-- ================ -->

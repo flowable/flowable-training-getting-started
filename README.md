@@ -49,22 +49,28 @@ When running, check these endpoints:
 ---
 
 ## AI Features (Agents, AI Services)
-Work and Design are set up for Flowable's AI features. During the training you receive a short-lived API key.
-Until then, the applications start with a dummy key: everything works except the AI calls, which fail with 401 Unauthorized.
+Work and Design use the training's Azure OpenAI resource for Flowable's AI features. During the training you receive an
+API key. Until then, the applications start with a dummy key: everything works except the AI features.
 
-Set the key as an environment variable before starting Work and Design, in your IDE's run configuration or, for
-Visual Studio Code, in a `.env` file in the project root (it is not committed):
+When you have the key, run the setup script in the project root and answer its two questions (your training project
+from the training preparation email, e.g. `tra-0090`, and the key):
+
+- **macOS/Linux:** `./setup-ai.sh`
+- **Windows:** `setup-ai.cmd` (double-click it, or run it in a terminal)
+
+It writes `~/.flowable/ai.properties` (next to your license) and checks that the key works. Then restart Work and Design.
+
+<details>
+<summary>Without the script</summary>
+
+Create `~/.flowable/ai.properties` (Windows: `C:\Users\YourName\.flowable\ai.properties`) with:
 
 ```properties
-# openai (default) or anthropic
-FLOWABLE_AI_TYPE=openai
-OPENAI_API_KEY=<the key you received>
-# or, for Anthropic:
-# FLOWABLE_AI_TYPE=anthropic
-# ANTHROPIC_API_KEY=<the key you received>
+spring.ai.openai.base-url=https://<training project>-training-resource.services.ai.azure.com/openai
+spring.ai.openai.api-key=<the key you received>
 ```
+</details>
 
-Optionally, `OPENAI_MODEL` or `ANTHROPIC_MODEL` choose a different model. Restart Work and Design after setting the key.
 See [Setting Up AI Features](https://documentation.flowable.com/latest/ai/ai-setup) in the Flowable documentation.
 
 ---
