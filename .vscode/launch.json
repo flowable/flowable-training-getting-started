@@ -7,8 +7,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.flowable.gsd.work.WorkApplication",
             "projectName": "flowable-work",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "args": ""
         },
         {
             "type": "java",
@@ -17,8 +16,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.flowable.training.flyable.FlyableBookingPortalApplication",
             "projectName": "flyable-booking-portal",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "args": ""
         },
         {
             "type": "java",
@@ -27,8 +25,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.flowable.gsd.design.DesignApplication",
             "projectName": "flowable-design",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "args": ""
         },
         {
             "type": "java",
@@ -37,8 +34,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.flowable.gsd.hub.HubApplication",
             "projectName": "flowable-hub",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "args": ""
         }
     ]
 }

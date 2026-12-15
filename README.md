@@ -58,12 +58,12 @@ from the training preparation email, e.g. `tra-0090`, and the key):
 - **macOS/Linux:** `./setup-ai.sh`
 - **Windows:** `setup-ai.cmd` (double-click it, or run it in a terminal)
 
-It writes `~/.flowable/ai.properties` (next to your license) and checks that the key works. Then restart Work and Design.
+It writes `~/.flowable/ai-training.properties` (next to your license) and checks that the key works. Then restart Work and Design.
 
 <details>
 <summary>Without the script</summary>
 
-Create `~/.flowable/ai.properties` (Windows: `C:\Users\YourName\.flowable\ai.properties`) with:
+Create `~/.flowable/ai-training.properties` (Windows: `C:\Users\YourName\.flowable\ai-training.properties`) with:
 
 ```properties
 spring.ai.openai.base-url=https://<training project>-training-resource.services.ai.azure.com/openai
