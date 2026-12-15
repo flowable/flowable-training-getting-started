@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>flowable-control</artifactId>
+    <artifactId>flowable-hub</artifactId>
     <packaging>jar</packaging>
 
-    <name>Flowable Control</name>
-    <description>Flowable AG Getting Started with Flowable Development Flowable Control</description>
+    <name>Flowable Hub</name>
+    <description>Flowable AG Getting Started with Flowable Development Flowable Hub</description>
 
     <parent>
         <groupId>com.flowable.training</groupId>
@@ -25,11 +25,11 @@
             <artifactId>postgresql</artifactId>
         </dependency>
 
-        <!-- Flowable Control -->
-        <!-- ================ -->
+        <!-- Flowable Hub -->
+        <!-- ============ -->
         <dependency>
-            <groupId>com.flowable.control</groupId>
-            <artifactId>flowable-spring-boot-starter-control</artifactId>
+            <groupId>com.flowable.hub</groupId>
+            <artifactId>flowable-spring-boot-starter-hub</artifactId>
             <version>${com.flowable.platform.version}</version>
         </dependency>
 

@@ -103,32 +103,6 @@ services:
 #      flowable-db:
 #        condition: service_healthy
 
-  # Vanilla Flowable Control, uncomment to activate
-  # This image requires to login to the Flowable Docker Repo (docker login artifacts.flowable.com)
-#  flowable-control:
-#    image: artifacts.flowable.com/docker-local/flowable/flowable-control:3.15.0
-#    environment:
-#      flowable.common.app.idm-admin.user: admin
-#      flowable.common.app.idm-admin.password: test
-#      flowable.control.app.cluster-config.server-address: http://host.docker.internal # not yet working for linux systems, check https://github.com/docker/for-linux/issues/264 for pr state and workarounds
-#      flowable.control.app.cluster-config.server-port: 8090
-#      flowable.control.app.cluster-config.context-root: /
-#      flowable.control.app.cluster-config.password: test
-#      flowable.control.app.db-store-enabled: "false"
-#      logging.file: flowable-control.log
-#      server.servlet.context-path: /
-#      spring.datasource.driver-class-name: org.postgresql.Driver
-#      spring.datasource.url: jdbc:postgresql://host.docker.internal:5432/flowable
-#      spring.datasource.username: flowable
-#      spring.datasource.password: flowable
-#    ports:
-#      - 8092:8080
-#    volumes:
-#      - ~/.flowable/flowable.license:/home/flowable/.flowable/flowable.license:ro
-#    depends_on:
-#      flowable-db:
-#        condition: service_healthy
-
 # Volumes will get a prefix based on the `.env` file and data can be cleared by `docker-compose down -v`
 volumes:
   data_db:

@@ -32,11 +32,11 @@
         },
         {
             "type": "java",
-            "name": "Spring Boot-ControlApplication<flowable-control>",
+            "name": "Spring Boot-HubApplication<flowable-hub>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "mainClass": "com.flowable.gsd.control.ControlApplication",
-            "projectName": "flowable-control",
+            "mainClass": "com.flowable.gsd.hub.HubApplication",
+            "projectName": "flowable-hub",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         }

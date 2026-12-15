@@ -38,7 +38,7 @@ Follow this guide carefully, step by step, to ensure a smooth setup. No jumping 
 When running, check these endpoints:
 - [http://localhost:8090](http://localhost:8090) – Flowable Work
 - [http://localhost:8091](http://localhost:8091) – Flowable Design
-- [http://localhost:8092](http://localhost:8092) – Flowable Control (optional)
+- [http://localhost:8092](http://localhost:8092) – Flowable Hub (optional): operations and administration for Work, the successor of Flowable Control. Work is set up as its cluster.
 - [http://localhost:8093](http://localhost:8093) – Flyable Booking Portal (optional)
 - [http://localhost:8094](http://localhost:8094) – FlowCRM REST API with Swagger UI (optional, see [FlowCRM](#flowcrm-rest-api))
 

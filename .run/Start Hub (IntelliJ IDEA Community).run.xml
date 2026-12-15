@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Start Control (IntelliJ IDEA Community)" type="MavenRunConfiguration" factoryName="Maven">
+  <configuration default="false" name="Start Hub (IntelliJ IDEA Community)" type="MavenRunConfiguration" factoryName="Maven">
     <MavenSettings>
       <option name="myGeneralSettings" />
       <option name="myRunnerSettings" />
@@ -22,7 +22,7 @@
             <list />
           </option>
           <option name="resolveToWorkspace" value="false" />
-          <option name="workingDirPath" value="$PROJECT_DIR$/flowable-control" />
+          <option name="workingDirPath" value="$PROJECT_DIR$/flowable-hub" />
         </MavenRunnerParameters>
       </option>
     </MavenSettings>

@@ -1,12 +1,12 @@
-package com.flowable.gsd.control;
+package com.flowable.gsd.hub;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ControlApplication {
+public class HubApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(ControlApplication.class, args);
+        SpringApplication.run(HubApplication.class, args);
     }
 }
