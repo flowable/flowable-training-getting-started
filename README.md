@@ -113,6 +113,20 @@ The `example-apps/GSD*.zip` files are Flowable Design exports. To try a solution
 and publish the app. Their model keys are unique, so you can import all of them
 into the same workspace.
 
+### Flowable AI exercises (AI1 to AI5)
+The AI exercises are built in Flowable Design only. They need Work and Design with the AI setup above, and FlowCRM
+running. Start AI1 from the skeleton app on `main`; every later exercise starts from the solution of the one before.
+
+| Exercise | Topic | Start from | Solution branch | Solution app |
+|---|---|---|---|---|
+| AI1 | Utility agents | `example-apps/FAI-Skeleton.zip` (`main`) | `fai-1` | `example-apps/FAI1.zip` |
+| AI2 | Orchestrator agents | `example-apps/FAI1.zip` | `fai-2` | `example-apps/FAI2.zip` |
+| AI3 | Document agents | `example-apps/FAI2.zip` | `fai-3` | `example-apps/FAI3.zip` |
+| AI4 | Knowledge bases | `example-apps/FAI3.zip` | `fai-4` | `example-apps/FAI4.zip` |
+| AI5 | Governance | `example-apps/FAI4.zip` | `fai-5` | `example-apps/FAI5.zip` |
+
+Like the GSD apps, each zip has its own model keys, so they can share one workspace.
+
 ---
 
 # Optional Additional Information
